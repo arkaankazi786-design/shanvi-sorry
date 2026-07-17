@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Shanvi 💖</title>
+
+<style>
+body{
+  margin:0;
+  background:#ffc0cb;
+  font-family:Arial;
+  text-align:center;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.container{
+  width:90%;
+  max-width:400px;
+}
+
+img{
+  width:120px;
+  max-width:100%;
+}
+
+h2{
+  color:#333;
+}
+
+button{
+  padding:12px 20px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yes{background:#ff4d6d;color:white;}
+#no{background:#999;color:white;position:relative;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <img id="cat" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+  <h2 id="text">shanviii babyy 😭 sorry maan jao na...</h2>
+  <div id="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 😢</button>
+  </div>
+</div>
+
+<script>
+
+let step = 0;
+
+document.getElementById("yes").onclick = function(){
+  document.getElementById("text").innerHTML = "I LOVEEE YOU BABYYY 😭💖";
+  document.getElementById("cat").src = "https://media.giphy.com/media/4Zo41lhzKt6iZ8xff9/giphy.gif";
+  document.getElementById("buttons").style.display="none";
+}
+
+let noBtn = document.getElementById("no");
+
+noBtn.onclick = function(){
+  step++;
+  if(step == 1){
+    document.getElementById("text").innerHTML = "plsss naa maan jao 😭 ab nhi krunga koi glti...";
+  } else if(step == 2){
+    document.getElementById("text").innerHTML = "sach me sorry hu 🥺 dil se...";
+  } else if(step == 3){
+    document.getElementById("text").innerHTML = "last time bol raha hu... please maan jao na 💔";
+  } else {
+    moveButton();
+  }
+}
+
+noBtn.onmouseover = function(){
+  if(step >= 3){
+    moveButton();
+  }
+}
+
+function moveButton(){
+  let btn = document.getElementById("no");
+  let x = Math.random() * (window.innerWidth - btn.offsetWidth - 20);
+  let y = Math.random() * (window.innerHeight - btn.offsetHeight - 20);
+
+  btn.style.position = "absolute";
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+</script>
+
+</body>
+</html>
